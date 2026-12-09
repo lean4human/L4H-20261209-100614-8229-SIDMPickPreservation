@@ -24,6 +24,30 @@
           "value": "表 2 记载矩阵的强无限可分性在分数次幂下得以保持。本题检验这种保持性是否推广到更广的 Pick 矩阵函数。题面中的限制保证谱位于正实轴，使原文的矩阵函数演算有定义。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural size binders allow empty support and the empty matrix. Empty support gives an affine function and empty matrix order yields the SIDM empty matrix. Strictly positive m excludes zeroth roots and x > 0 excludes evaluation at the origin.",
+        "correspondence": {
+          "conclusion": "For every such function and every such matrix, the matrix-function image is strongly infinitely divisible.",
+          "correspondence": "The finite parameter and matrix binders, the entrywise nonnegativity and positive-order root predicates, and the scalar and matrix sums reproduce the frozen manuscript's restricted claim.",
+          "definitions": "Definition 3.25 gives real SIDMs. Definition 2.7 gives Pick functions on the slit plane. Lemma 2.8 and Remark 2.9 specialize to the scalar atomic sum and its matrix resolvent sum.",
+          "hypotheses": "The target ranges over real upper triangular SIDMs with positive diagonal and finite atomic Pick data with nonnegative slope and weights, positive support points and strict positivity for every positive real argument.",
+          "reviewer": "site-review-sesjGZ-915D82ycseM52-rNlFhmt2EOuBxdcyyoev4g",
+          "scope": "A counterexample inside this restricted domain also answers the general row 12 question negatively. The original Pick question, the neighboring matrix classes and the Schur-complement characterization have their own coordinates.",
+          "source_statement": "Powers, Roots, and Positivity, arXiv:2609.06298v1, §1 page 2 and Table 2 row 12 and note on page 22. The frozen manuscript expressly restricts that Pick preservation question."
+        },
+        "dependencies": "The frozen target uses Mathlib real numbers, finite matrices and nonsingular inverses. The semantic correspondence uses the cited atomic representation and triangular spectrum. The disproof file invokes the pinned TrureTuring result.",
+        "domains": "The square matrix and its possible roots are real on Fin n. Fin k indexes atoms on the positive real axis. The positive spectrum of the matrix lies in the slit complex plane.",
+        "evidence": {
+          "audit_sha256": "4ac854dae46a2823345079c25f1148588201f96150c571606c9ee4665da1aeb1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8787ae10038ba5ed1de4c5ae253dad2cbf08c61ca5446754dc2739fc2f353931"
+        },
+        "nonvacuity": "The one-atom function 2z/(1+z) and the four-dimensional matrix E(1) satisfy every hypothesis. The image entry at row one, column four is −1/24.",
+        "preparer": "site-publication-42056a51f86de2ec0cb990bfab2543b57bed08e4",
+        "reviewer": "site-review-sesjGZ-915D82ycseM52-rNlFhmt2EOuBxdcyyoev4g",
+        "source_sha256": "02c128f8d14a731e51e4b33d6741cbabb2e4456355606c5cfefdf3230132446d",
+        "target_digest": "c0dcb97c95d227b09832fa9c9bed4b19c6ecbfd3ed014aa7f8ebf3bc8421530b"
+      },
       "source": {
         "authors": [
           "Charles R. Johnson",
@@ -36,7 +60,7 @@
         "revision": "42056a51f86de2ec0cb990bfab2543b57bed08e4",
         "sha256": "02c128f8d14a731e51e4b33d6741cbabb2e4456355606c5cfefdf3230132446d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c0dcb97c95d227b09832fa9c9bed4b19c6ecbfd3ed014aa7f8ebf3bc8421530b"
     }
   }

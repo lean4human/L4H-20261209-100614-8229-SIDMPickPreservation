@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A real square matrix \\(A\\) is strongly infinitely divisible (SIDM) if it is entrywise nonnegative, is invertible, and for every integer \\(m\\ge 1\\) there exists a real entrywise nonnegative matrix \\(K\\) of the same size with \\(K^m=A\\).",
+      "id": "sidm",
+      "lean_fragment": "def sidmPickIsSIDM {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j, 0 ≤ A i j) ∧ IsUnit A.det ∧\n    ∀ m : ℕ, 0 < m → ∃ K : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, 0 ≤ K i j) ∧ K ^ m = A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(z)=a+bz+\\sum_{i=1}^k w_i\\frac{t_i z-1}{t_i+z},",
+      "id": "finite-pick-representation",
+      "lean_fragment": "noncomputable def sidmPickFun {k : ℕ} (a b : ℝ) (t w : Fin k → ℝ) (x : ℝ) : ℝ :=\n  a + b * x + ∑ i, w i * ((t i * x - 1) / (t i + x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where \\(a,b\\in\\mathbb R\\), \\(b\\ge 0\\), \\(t_i>0\\), \\(w_i\\ge 0\\), and \\(f(x)>0\\) for every real \\(x>0\\).",
+      "id": "pick-parameter-conditions",
+      "lean_fragment": "∀ (k : ℕ) (a b : ℝ) (t w : Fin k → ℝ), 0 ≤ b → (∀ i, 0 < t i) → (∀ i, 0 ≤ w i) →\n    (∀ x : ℝ, 0 < x → 0 < sidmPickFun a b t w x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The input \\(A\\) is real, upper triangular, has positive diagonal, and is SIDM.",
+      "id": "matrix-domain",
+      "lean_fragment": "∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), sidmPickIsSIDM A →\n      (∀ i j, j < i → A i j = 0) → (∀ i, 0 < A i i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f[A]=aI+bA+\\sum_{i=1}^k w_i\\bigl(t_iI-(1+t_i^2)(A+t_iI)^{-1}\\bigr).",
+      "id": "matrix-calculus",
+      "lean_fragment": "noncomputable def sidmPickCalc {n k : ℕ} (a b : ℝ) (t w : Fin k → ℝ)\n    (A : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  a • (1 : Matrix (Fin n) (Fin n) ℝ) + b • A +\n    ∑ i, w i •\n      (t i • (1 : Matrix (Fin n) (Fin n) ℝ) -\n        (1 + t i ^ 2) • (A + t i • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite choice of these parameters and every such \\(A\\), is \\(f[A]\\) strongly infinitely divisible? This restricted preservation assertion is the Lean target. A counterexample to it answers the broader question in the negative.",
+      "id": "preservation-direction",
+      "lean_fragment": "sidmPickIsSIDM (sidmPickCalc a b t w A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42056a51f86de2ec0cb990bfab2543b57bed08e4",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies positive-real Pick functions with finite atomic measure and triangular real SIDMs with positive diagonal. A four-dimensional witness defeats preservation within this domain.",
+      "credit": "Charles R. Johnson, Samir Mondal and Michael J. Tsatsomeros pose the question in arXiv:2609.06298v1. The counterexample and its Lean verification are credited to TrureTuring.",
+      "motivation": "Table 2 asks whether preservation of strong infinite divisibility extends from fractional powers to the Pick matrix calculus.",
+      "statement": "The authors ask whether Pick functions preserve strongly infinitely divisible matrices whenever the matrix function is defined. A real square matrix \\(A\\) is strongly infinitely divisible (SIDM) if it is entrywise nonnegative, is invertible, and for every integer \\(m\\ge 1\\) there exists a real entrywise nonnegative matrix \\(K\\) of the same size with \\(K^m=A\\).\n\nConsider the restriction to upper-triangular SIDM matrices \\(A\\) with strictly positive diagonal and Pick functions given by finitely supported measures, of the form\n\\[\nf(z)=a+bz+\\sum_{i=1}^k w_i\\frac{t_i z-1}{t_i+z},\n\\]\nwhere \\(a,b\\in\\mathbb R\\), \\(b\\ge 0\\), \\(t_i>0\\), \\(w_i\\ge 0\\), and \\(f(x)>0\\) for every real \\(x>0\\). The eigenvalues of \\(A\\) are its diagonal entries, so the spectrum lies in \\(\\mathbb C\\setminus(-\\infty,0]\\) and every \\(A+t_iI\\) is invertible. Remark 2.9 gives the matrix function\n\\[\nf[A]=aI+bA+\\sum_{i=1}^k w_i\\bigl(t_iI-(1+t_i^2)(A+t_iI)^{-1}\\bigr).\n\\]\nFor every finite choice of these parameters and every such \\(A\\), is \\(f[A]\\) strongly infinitely divisible? This restricted preservation assertion is the Lean target. A counterexample to it answers the broader question in the negative.",
+      "title": "Pick preservation of strongly infinitely divisible matrices for finitely supported measures and triangular inputs"
+    },
+    "zh": {
+      "contribution": "冻结目标明确限制为有限原子测度给出的正实轴上为正的 Pick 函数，以及正对角上三角实强无限可分矩阵。四阶反例在此范围内否证保持性。",
+      "credit": "Charles R. Johnson、Samir Mondal 和 Michael J. Tsatsomeros 在 arXiv:2609.06298v1 中提出问题。四阶反例及其 Lean 形式化归于 TrureTuring。",
+      "motivation": "表 2 询问矩阵强无限可分性在分数次幂下的保持性，是否推广到 Pick 矩阵函数。",
+      "statement": "作者问的是，只要矩阵函数有定义，Pick 函数是否保持矩阵的强无限可分性。实方阵 \\(A\\) 称为强无限可分矩阵（SIDM），若 \\(A\\) 逐项非负且可逆，并且对每个正整数 \\(m\\)，都存在同阶的逐项非负实矩阵 \\(K\\) 使得 \\(K^m=A\\)。\n\n考虑如下限制情形。\\(A\\) 是对角元严格为正的上三角强无限可分矩阵，Pick 函数由有限支撑测度给出，形式为\n\\[\nf(z)=a+bz+\\sum_{i=1}^k w_i\\frac{t_i z-1}{t_i+z},\n\\]\n其中 \\(a,b\\in\\mathbb R\\)、\\(b\\ge 0\\)、\\(t_i>0\\)、\\(w_i\\ge 0\\)，并且对每个实数 \\(x>0\\) 都有 \\(f(x)>0\\)。矩阵 \\(A\\) 的特征值就是其对角元，因此其谱位于 \\(\\mathbb C\\setminus(-\\infty,0]\\) 内，且每个 \\(A+t_iI\\) 都可逆。原文注记 2.9 给出的矩阵函数是\n\\[\nf[A]=aI+bA+\\sum_{i=1}^k w_i\\bigl(t_iI-(1+t_i^2)(A+t_iI)^{-1}\\bigr).\n\\]\n对任意这样的有限参数及矩阵 \\(A\\)，\\(f[A]\\) 是否总是强无限可分矩阵？Lean 目标是这个限制情形的保持性命题。该命题的一个反例即可否证原文的一般保持性命题。",
+      "title": "有限支撑测度所给 Pick 函数对上三角强无限可分矩阵的保持性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100614-8229-SIDMPickPreservation",
+  "review_scope": {
+    "boundary_cases": "The natural size binders allow empty support and the empty matrix. Empty support gives an affine function and empty matrix order yields the SIDM empty matrix. Strictly positive m excludes zeroth roots and x > 0 excludes evaluation at the origin.",
+    "correspondence": {
+      "conclusion": "For every such function and every such matrix, the matrix-function image is strongly infinitely divisible.",
+      "correspondence": "The finite parameter and matrix binders, the entrywise nonnegativity and positive-order root predicates, and the scalar and matrix sums reproduce the frozen manuscript's restricted claim.",
+      "definitions": "Definition 3.25 gives real SIDMs. Definition 2.7 gives Pick functions on the slit plane. Lemma 2.8 and Remark 2.9 specialize to the scalar atomic sum and its matrix resolvent sum.",
+      "hypotheses": "The target ranges over real upper triangular SIDMs with positive diagonal and finite atomic Pick data with nonnegative slope and weights, positive support points and strict positivity for every positive real argument.",
+      "reviewer": "site-review-sesjGZ-915D82ycseM52-rNlFhmt2EOuBxdcyyoev4g",
+      "scope": "A counterexample inside this restricted domain also answers the general row 12 question negatively. The original Pick question, the neighboring matrix classes and the Schur-complement characterization have their own coordinates.",
+      "source_statement": "Powers, Roots, and Positivity, arXiv:2609.06298v1, §1 page 2 and Table 2 row 12 and note on page 22. The frozen manuscript expressly restricts that Pick preservation question."
+    },
+    "dependencies": "The frozen target uses Mathlib real numbers, finite matrices and nonsingular inverses. The semantic correspondence uses the cited atomic representation and triangular spectrum. The disproof file invokes the pinned TrureTuring result.",
+    "domains": "The square matrix and its possible roots are real on Fin n. Fin k indexes atoms on the positive real axis. The positive spectrum of the matrix lies in the slit complex plane.",
+    "nonvacuity": "The one-atom function 2z/(1+z) and the four-dimensional matrix E(1) satisfy every hypothesis. The image entry at row one, column four is −1/24.",
+    "preparer": "site-publication-42056a51f86de2ec0cb990bfab2543b57bed08e4",
+    "reviewer": "site-review-sesjGZ-915D82ycseM52-rNlFhmt2EOuBxdcyyoev4g",
+    "source_sha256": "02c128f8d14a731e51e4b33d6741cbabb2e4456355606c5cfefdf3230132446d",
+    "target_digest": "c0dcb97c95d227b09832fa9c9bed4b19c6ecbfd3ed014aa7f8ebf3bc8421530b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles R. Johnson",
+      "Samir Mondal",
+      "Michael J. Tsatsomeros"
+    ],
+    "locator": "Table 2, row 12 and its note, p. 22. See §1, p. 2, for the preservation question, §2.3, p. 7, for Pick functions and their calculus, and Definition 3.25, p. 17, for SIDM.",
+    "path": "README.md",
+    "prior_credit": "Johnson, Mondal, and Tsatsomeros pose the preservation question in arXiv v1. TrureTuring gives a four-by-four counterexample using the Pick function f(z)=2z/(1+z), whose matrix image has (1,4) entry −1/24. The Lean declaration InfinitelyDivisiblePickRefutation.result refutes the finite-support triangular restriction.",
+    "revision": "42056a51f86de2ec0cb990bfab2543b57bed08e4",
+    "sha256": "02c128f8d14a731e51e4b33d6741cbabb2e4456355606c5cfefdf3230132446d"
+  },
+  "source_digest": "02c128f8d14a731e51e4b33d6741cbabb2e4456355606c5cfefdf3230132446d",
+  "sources": {
+    "README.md": {
+      "sha256": "02c128f8d14a731e51e4b33d6741cbabb2e4456355606c5cfefdf3230132446d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Real.Basic\nimport Mathlib.LinearAlgebra.Matrix.Block\nimport Mathlib.LinearAlgebra.Matrix.NonsingularInverse\n\nopen Matrix\n\n/-- Strong infinite divisibility from Definition 3.25. Over ℝ a unit determinant\nis equivalent to invertibility. -/\ndef sidmPickIsSIDM {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j, 0 ≤ A i j) ∧ IsUnit A.det ∧\n    ∀ m : ℕ, 0 < m → ∃ K : Matrix (Fin n) (Fin n) ℝ,\n      (∀ i j, 0 ≤ K i j) ∧ K ^ m = A\n\n/-- The real-axis values in the finite-support case of Lemma 2.8. -/\nnoncomputable def sidmPickFun {k : ℕ} (a b : ℝ) (t w : Fin k → ℝ) (x : ℝ) : ℝ :=\n  a + b * x + ∑ i, w i * ((t i * x - 1) / (t i + x))\n\n/-- The corresponding matrix function in Remark 2.9. -/\nnoncomputable def sidmPickCalc {n k : ℕ} (a b : ℝ) (t w : Fin k → ℝ)\n    (A : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n  a • (1 : Matrix (Fin n) (Fin n) ℝ) + b • A +\n    ∑ i, w i •\n      (t i • (1 : Matrix (Fin n) (Fin n) ℝ) -\n        (1 + t i ^ 2) • (A + t i • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹)\n\n/-- Table 2, row 12, restricted to finite-support positive Pick functions\nand upper-triangular matrices with positive diagonal. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (a b : ℝ) (t w : Fin k → ℝ), 0 ≤ b → (∀ i, 0 < t i) → (∀ i, 0 ≤ w i) →\n    (∀ x : ℝ, 0 < x → 0 < sidmPickFun a b t w x) →\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), sidmPickIsSIDM A →\n      (∀ i j, j < i → A i j = 0) → (∀ i, 0 < A i i) →\n      sidmPickIsSIDM (sidmPickCalc a b t w A)\n",
+    "state": "preparing",
+    "target_digest": "c0dcb97c95d227b09832fa9c9bed4b19c6ecbfd3ed014aa7f8ebf3bc8421530b"
+  },
+  "target_id": "proposition"
+}
