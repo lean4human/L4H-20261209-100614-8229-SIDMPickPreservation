@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100614-8229-SIDMPickPreservation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The authors ask whether Pick functions preserve strongly infinitely divisible matrices whenever the matrix function is defined. A real square matrix \\(A\\) is strongly infinitely divisible (SIDM) if it is entrywise nonnegative, is invertible, and for every integer \\(m\\ge 1\\) there exists a real entrywise nonnegative matrix \\(K\\) of the same size with \\(K^m=A\\).\n\nConsider the restriction to upper-triangular SIDM matrices \\(A\\) with strictly positive diagonal and Pick functions given by finitely supported measures, of the form\n\\[\nf(z)=a+bz+\\sum_{i=1}^k w_i\\frac{t_i z-1}{t_i+z},\n\\]\nwhere \\(a,b\\in\\mathbb R\\), \\(b\\ge 0\\), \\(t_i>0\\), \\(w_i\\ge 0\\), and \\(f(x)>0\\) for every real \\(x>0\\). The eigenvalues of \\(A\\) are its diagonal entries, so the spectrum lies in \\(\\mathbb C\\setminus(-\\infty,0]\\) and every \\(A+t_iI\\) is invertible. Remark 2.9 gives the matrix function\n\\[\nf[A]=aI+bA+\\sum_{i=1}^k w_i\\bigl(t_iI-(1+t_i^2)(A+t_iI)^{-1}\\bigr).\n\\]\nFor every finite choice of these parameters and every such \\(A\\), is \\(f[A]\\) strongly infinitely divisible? This restricted preservation assertion is the Lean target. A counterexample to it answers the broader question in the negative.",
+          "title": "Pick preservation of strongly infinitely divisible matrices for finitely supported measures and triangular inputs",
+          "value": "The question tests whether the preservation under fractional powers recorded in Table 2 extends to the larger family of Pick matrix functions. The stated restriction keeps the spectrum on the positive real axis, where the source's functional calculus is defined."
+        },
+        "zh": {
+          "statement": "作者问的是，只要矩阵函数有定义，Pick 函数是否保持矩阵的强无限可分性。实方阵 \\(A\\) 称为强无限可分矩阵（SIDM），若 \\(A\\) 逐项非负且可逆，并且对每个正整数 \\(m\\)，都存在同阶的逐项非负实矩阵 \\(K\\) 使得 \\(K^m=A\\)。\n\n考虑如下限制情形。\\(A\\) 是对角元严格为正的上三角强无限可分矩阵，Pick 函数由有限支撑测度给出，形式为\n\\[\nf(z)=a+bz+\\sum_{i=1}^k w_i\\frac{t_i z-1}{t_i+z},\n\\]\n其中 \\(a,b\\in\\mathbb R\\)、\\(b\\ge 0\\)、\\(t_i>0\\)、\\(w_i\\ge 0\\)，并且对每个实数 \\(x>0\\) 都有 \\(f(x)>0\\)。矩阵 \\(A\\) 的特征值就是其对角元，因此其谱位于 \\(\\mathbb C\\setminus(-\\infty,0]\\) 内，且每个 \\(A+t_iI\\) 都可逆。原文注记 2.9 给出的矩阵函数是\n\\[\nf[A]=aI+bA+\\sum_{i=1}^k w_i\\bigl(t_iI-(1+t_i^2)(A+t_iI)^{-1}\\bigr).\n\\]\n对任意这样的有限参数及矩阵 \\(A\\)，\\(f[A]\\) 是否总是强无限可分矩阵？Lean 目标是这个限制情形的保持性命题。该命题的一个反例即可否证原文的一般保持性命题。",
+          "title": "有限支撑测度所给 Pick 函数对上三角强无限可分矩阵的保持性",
+          "value": "表 2 记载矩阵的强无限可分性在分数次幂下得以保持。本题检验这种保持性是否推广到更广的 Pick 矩阵函数。题面中的限制保证谱位于正实轴，使原文的矩阵函数演算有定义。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles R. Johnson",
+          "Samir Mondal",
+          "Michael J. Tsatsomeros"
+        ],
+        "locator": "Table 2, row 12 and its note, p. 22. See §1, p. 2, for the preservation question, §2.3, p. 7, for Pick functions and their calculus, and Definition 3.25, p. 17, for SIDM.",
+        "path": "README.md",
+        "prior_credit": "Johnson, Mondal, and Tsatsomeros pose the preservation question in arXiv v1. TrureTuring gives a four-by-four counterexample using the Pick function f(z)=2z/(1+z), whose matrix image has (1,4) entry −1/24. The Lean declaration InfinitelyDivisiblePickRefutation.result refutes the finite-support triangular restriction.",
+        "revision": "42056a51f86de2ec0cb990bfab2543b57bed08e4",
+        "sha256": "02c128f8d14a731e51e4b33d6741cbabb2e4456355606c5cfefdf3230132446d"
+      },
+      "state": "preparing",
+      "target_digest": "c0dcb97c95d227b09832fa9c9bed4b19c6ecbfd3ed014aa7f8ebf3bc8421530b"
+    }
+  }
 }
