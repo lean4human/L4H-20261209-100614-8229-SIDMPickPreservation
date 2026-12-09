@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case m = 1 is included and can use K = A. The m = 0 case is excluded. At order zero the empty matrix has determinant one and meets this predicate.",
+      "clause": "sidm",
+      "conclusion": "The predicate combines entrywise nonnegativity, invertibility, and the existence of an entrywise nonnegative K with K ^ m = A for each allowed m.",
+      "definitions": "Both nonnegativity tests are entrywise. Over the field ℝ a unit determinant is equivalent to an invertible square matrix.",
+      "dependencies": "Mathlib supplies matrix determinant, multiplication and natural powers. The field property makes IsUnit A.det the intended nonsingularity test.",
+      "hypotheses": "The input matrix is real and square on Fin n, and the root witness uses the same indices and field. The premise 0 < m expresses the paper's positive integer condition.",
+      "nonvacuity": "The identity matrix satisfies the predicate in every positive order. The four-dimensional shift exponential also satisfies it with a nontrivial family of roots.",
+      "quantifiers": "The root order m ranges over all positive naturals, and a real square matrix serving as an m-th root may be chosen separately for each m.",
+      "scope_and_credit": "Definition 3.25 on page 17 combines the authors' definition of infinite divisibility with invertibility. The frozen predicate is used for both the input and image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 the sum is zero and the function is affine. Equal atom locations can be combined by adding their weights, and zero weights can be deleted.",
+      "clause": "finite-pick-representation",
+      "conclusion": "Each term has numerator t_i x − 1 and denominator t_i + x. Together with a + b x these give the required real values of the analytic function on the slit plane.",
+      "definitions": "Putting the point masses w_i at t_i into the integral of Lemma 2.8 produces the written scalar sum. Lean evaluates that sum on the real axis.",
+      "dependencies": "The real finite sums use Mathlib. Lemma 2.8 identifies the atomic specialization with a Pick function, and each possible pole lies on the excluded negative axis.",
+      "hypotheses": "The universal proposition supplies b ≥ 0, t_i > 0 and w_i ≥ 0. The positive-real evaluation uses x > 0, so each t_i + x is positive.",
+      "nonvacuity": "The single atom of weight one at t = 1 with a = 1 and b = 0 gives the admissible function 2z/(1+z).",
+      "quantifiers": "The support size k is arbitrary and finite. Fin k indexes the atoms, and the target permits any real a and any admissible b, t and w.",
+      "scope_and_credit": "Definition 2.7 and Lemma 2.8 are on page 7. The frozen notation describes a finite-support specialization of their Pick class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test applies for x > 0 and places no constraint at x = 0. Empty support still leaves an admissible family such as the constant function one.",
+      "clause": "pick-parameter-conditions",
+      "conclusion": "The premises select the family of functions used in the preservation question before the quantifier over the input matrix.",
+      "definitions": "The maps t and w encode locations and atomic masses. The function tested for strict positivity is precisely the finite scalar evaluation defined above.",
+      "dependencies": "The implication uses real order and division from Mathlib. Definition 2.7 and Lemma 2.8 give the Pick membership of the atomic family.",
+      "hypotheses": "The premises allow a to be any real number. They allow zero slope and zero weights, require positive support points and impose strict scalar positivity on the whole positive axis.",
+      "nonvacuity": "The witness f(x) = 2x/(1+x) is strictly positive for each x > 0 because its numerator and denominator are both positive there.",
+      "quantifiers": "All scalar parameters are chosen before the matrix. The positivity test ranges over every positive real x, independently of the matrix eigenvalues.",
+      "scope_and_credit": "Strict positivity of f on the positive real axis is an explicit restriction of the frozen target for the authors' generic Pick question in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated positive diagonal entries are allowed. At n = 0 the triangular and diagonal conditions are vacuous, all operations return the empty matrix, and the result is SIDM.",
+      "clause": "matrix-domain",
+      "conclusion": "Each matrix passing these predicates is an eligible input to the matrix functional calculus in the preservation conclusion.",
+      "definitions": "The condition j < i forces precisely the entries below the main diagonal to vanish. A i i denotes the diagonal entry at i.",
+      "dependencies": "The correspondence uses the elementary spectral formula for triangular matrices over ℂ. It also gives every shift A + t_i I positive diagonal and therefore a nonzero determinant.",
+      "hypotheses": "The matrix is SIDM, upper triangular and positive on the diagonal. Its eigenvalues therefore lie in the positive reals and hence in the domain D of the Pick calculus.",
+      "nonvacuity": "The matrix E(1) at order four is upper triangular with diagonal one, and E(1/m) supplies its nonnegative roots.",
+      "quantifiers": "Every natural order n and every square real matrix on Fin n are covered by the implication if the three matrix hypotheses hold.",
+      "scope_and_credit": "Remark 2.9 on page 7 supplies the spectral domain of the calculus. Requiring positive-diagonal triangular input selects an explicit subfamily for Table 2, row 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At empty support the matrix expression evaluates to aI + bA. If a weight is zero its summand contributes the zero matrix.",
+      "clause": "matrix-calculus",
+      "conclusion": "The scalar identity (tz − 1)/(t+z) = t − (1+t²)/(t+z) yields exactly the displayed resolvent sum, with scalar coefficient a on I and b on A.",
+      "definitions": "Matrix one is the identity, • scales the entire matrix, and ⁻¹ inverts the shifted matrix. The sum is over the same atomic data as the scalar formula.",
+      "dependencies": "Remark 2.9 gives the integral matrix formula using Theorem 2.6 and Lemma 2.8. Mathlib supplies the finite sums and nonsingular matrix inverse.",
+      "hypotheses": "Each shift A + t_i I is upper triangular with diagonal A_ii + t_i > 0 under the target hypotheses. Hence the Lean matrix inverse agrees with the usual inverse here.",
+      "nonvacuity": "The one-atom witness gives 2I − 2(A + I)⁻¹. With A = E(1) its (1,4) entry in paper indexing is −1/24.",
+      "quantifiers": "The formula produces one real n by n matrix from each supported parameter tuple and each eligible matrix A.",
+      "scope_and_credit": "Page 7 attributes the functional calculus to the cited paper and its references. The explicit counterexample belongs to the later TrureTuring development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative entry in any image defeats the first defining conjunct even if that image is invertible. At order zero the empty image has no negative entry and satisfies SIDM.",
+      "clause": "preservation-direction",
+      "conclusion": "The conclusion is the positive claim that the image is SIDM. An eligible input and image that violates even one defining SIDM conjunct refute it and the broader question.",
+      "definitions": "The same SIDM definition applies to A and to its matrix-function image, and the image is the finite atomic calculus of the previous clause.",
+      "dependencies": "The reduction to the paper uses the spectral domain and the finite-support calculus. For the separate disproof, the pinned theorem result gives the negation of the definitionally equal claim.",
+      "hypotheses": "The premises require admissible atomic data and an eligible SIDM input. They impose neither invertibility nor entrywise nonnegativity of the image in advance.",
+      "nonvacuity": "At k = 1 and n = 4 the explicit witness satisfies all antecedents. The entry at Lean indices 0 and 3 is −1/24 and contradicts the conclusion.",
+      "quantifiers": "The preceding binders put every admissible function and then every eligible A under one universal assertion. The image predicate is required for each such pair.",
+      "scope_and_credit": "Johnson, Mondal and Tsatsomeros mark row 12 Open in the Pick column on page 22 and record Yes for fractional powers. The separate Lean refutation is due to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8787ae10038ba5ed1de4c5ae253dad2cbf08c61ca5446754dc2739fc2f353931",
+  "repository": "lean4human/L4H-20261209-100614-8229-SIDMPickPreservation",
+  "reviewer_operation": "site-review-sesjGZ-915D82ycseM52-rNlFhmt2EOuBxdcyyoev4g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 PDF asks the general preservation question in §1 on page 2 and marks row 12 Open for Pick functions on page 22. Definition 3.25 on page 17 requires entrywise nonnegativity, invertibility and a nonnegative root of each positive integer order. Definition 2.7, Lemma 2.8 and Remark 2.9 on page 7 identify the domain and calculus. Taking a finite positive atomic measure gives the displayed sum. Triangularity and the positive diagonal ensure admissible spectrum and invertibility of every shift. Strict positivity on the positive axis is the other explicit restriction. The freeze covers all its admissible atomic data and matrices and asks for SIDM of the image in the positive direction. A counterexample to this implication disproves the broader assertion since every eligible pair is valid for the original question. The paper authors pose the question. The pinned TrureTuring refutation supplies the later witness.",
+  "source_digest": "02c128f8d14a731e51e4b33d6741cbabb2e4456355606c5cfefdf3230132446d",
+  "target_id": "proposition"
+}
